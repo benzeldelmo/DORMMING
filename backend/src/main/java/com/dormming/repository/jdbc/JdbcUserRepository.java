@@ -57,22 +57,6 @@ public class JdbcUserRepository implements UserRepository {
         db.sql("delete from users where id = :id").param("id", id.value()).update();
     }
 
-    @Override
-    public void savePasswordHash(UserId id, String hash) {
-        db.sql("update users set password_hash = :hash where id = :id")
-                .param("hash", hash, Types.VARCHAR)
-                .param("id", id.value())
-                .update();
-    }
-
-    @Override
-    public Optional<String> passwordHashOf(UserId id) {
-        List<String> rows = db.sql("select password_hash from users where id = :id")
-                .param("id", id.value())
-                .query((rs, n) -> rs.getString(1))
-                .list();
-        return rows.isEmpty() ? Optional.empty() : Optional.ofNullable(rows.get(0));
-    }
 
     private Optional<User> one(String sql, String name, String value) {
         List<String> rows = db.sql(sql).param(name, value).query((rs, n) -> rs.getString(1)).list();
