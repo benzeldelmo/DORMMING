@@ -1,0 +1,8 @@
+# Used when SPRING_PROFILES_ACTIVE=postgres (on Render). Values come from the environment, never from this file.
+dormming:
+  db:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+  # Data survives restarts here, so demo accounts would be created twice: off unless asked for
+  seed: ${DORMMING_SEED:false}
