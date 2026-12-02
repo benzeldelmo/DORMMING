@@ -1,32 +1,234 @@
-# DormMing - Your Digital Dormmate Companion
+<div align="center">
 
-A web app for tracking shared money in a dorm, with Ming the cat. Built by **MING Dynasty, Team 3** (IT 2107) for **OOP 101, Object-Oriented Programming**.
+# ✦ ᓚᘏᗢ DormMing ✦
 
-Simulated banking only. No real money moves.
+### Your Digital Dormmate Companion
 
-## What it does
+₊˚ 🐾 Track · Split · Settle 🪙 ˚₊
 
-DormMing does four things:
+**MING Dynasty | Team 3 | IT-2107**  
+**OOP 101 — Object-Oriented Programming**  
+Batangas State University — The National Engineering University  
+Alangilan Campus
 
-1. **Bill reminders**: your own reminders for bills you pay (internet, water, rent), with a due date; monthly ones come back after you pay.
-2. **Add expenses (shared)**: one person pays, and the cost is split equally with the dorm automatically.
-3. **Record payments**: pay a dormmate back.
-4. **View balances**: see who owes you and whom you owe.
+</div>
 
-To use them, you sign up, log in, and create or join a dorm with a 6-character code.
+---
 
-## Run it
+## 🏠 ┊ About DormMing
 
-You need Java 21 or newer, Maven, and Node 22 or newer.
+DormMing is a web-based dormitory financial management application designed to help students and dormmates manage shared expenses, personal bills, payments, and outstanding balances, with Ming the cat as their digital dormmate companion.
 
-Start the backend (port 8080):
+The application integrates a Java Spring Boot backend with a React frontend while demonstrating the practical application of the four pillars of Object-Oriented Programming.
+
+> **Simulated banking only. No real money moves.**
+
+---
+
+## 🪙 ┊ System Features
+
+DormMing provides four main financial functionalities:
+
+1. **Bill Reminders** — Create personal reminders for bills such as internet, water, and rent. Monthly reminders automatically recur after payment.
+
+2. **Add Shared Expenses** — Record expenses paid by a dorm member and automatically divide the cost equally among dorm members.
+
+3. **Record Payments** — Record repayments between dorm members to settle outstanding debts.
+
+4. **View Balances** — Monitor outstanding financial obligations, including who owes you and whom you owe.
+
+Users can register, log in, and create or join a dorm using a six-character invitation code.
+
+---
+
+## ⚙️ ┊ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Java 21 | Backend programming and object-oriented business logic |
+| Spring Boot | Backend application framework |
+| React | Frontend development |
+| JavaScript | Interactive frontend functionality |
+| CSS | User interface design and styling |
+| Maven | Backend dependency and build management |
+| Node.js and npm | Frontend dependency management |
+| Vite | Frontend development and build environment |
+| PostgreSQL | Optional persistent database storage |
+| Docker | Application containerization and deployment |
+| Git and GitHub | Version control and team collaboration |
+
+---
+
+## ✦ ┊ OOP Principles Applied
+
+DormMing demonstrates the four pillars of Object-Oriented Programming through its Java backend, particularly within:
+
+`backend/src/main/java/com/dormming/model/`
+
+| OOP Concept | Implementation in DormMing |
+|---|---|
+| **Encapsulation** | The `Money` class stores monetary values as whole centavos in a private `long` field and provides controlled monetary operations. The `Ledger` class centralizes debt and balance calculations. Constructors validate input to maintain valid object states. |
+| **Abstraction** | The abstract `Transaction` class defines common properties and behaviors for financial transactions. The `SplitStrategy` interface establishes a common contract for expense splitting strategies. |
+| **Inheritance** | The `DormCreator` class extends `DormMember` and overrides permission-related methods. The `SharedExpense` and `Payment` classes extend the abstract `Transaction` class to inherit common transaction properties and behavior. |
+| **Polymorphism** | The `EqualSplit`, `CustomSplit`, and `ItemizedSplit` classes implement the `SplitStrategy` interface and provide different implementations of the `split()` method. `ExpenseService` uses the common interface to perform expense splitting calculations. |
+
+The repository interfaces also demonstrate abstraction by separating data storage operations from their implementation.
+
+The current frontend uses equal expense splitting, while the backend API supports all three splitting strategies.
+
+---
+
+## ▦ ┊ Project Structure
+
+### Backend
+
+```text
+backend/src/main/java/com/dormming/
+│
+├── DormmingApplication.java
+│
+├── config/
+│   └── Application configuration and security
+│
+├── model/
+│   └── split/
+│       └── Expense splitting strategies
+│
+├── repository/
+│   └── memory/
+│       └── In-memory repository implementations
+│
+├── service/
+│   └── exception/
+│       └── Application exceptions
+│
+├── controller/
+│   └── dto/
+│       └── API request and response objects
+│
+└── seed/
+    └── Demonstration accounts and data
+```
+
+### Frontend
+
+```text
+frontend/src/
+│
+├── main.jsx
+├── App.jsx
+├── index.css
+│
+├── pages/
+│   ├── Landing.jsx
+│   ├── LogIn.jsx
+│   ├── SignUp.jsx
+│   ├── DormSetup.jsx
+│   ├── JoinLink.jsx
+│   ├── Home.jsx
+│   ├── Expenses.jsx
+│   ├── AddExpense.jsx
+│   ├── Bills.jsx
+│   ├── AddBill.jsx
+│   ├── Balances.jsx
+│   ├── RecordPayment.jsx
+│   ├── Scan.jsx
+│   ├── Settings.jsx
+│   ├── Help.jsx
+│   └── Legal.jsx
+│
+├── components/
+│   └── Reusable user interface components
+│
+├── lib/
+│   └── API utilities and application helpers
+│
+├── landing/
+│   └── Animated landing page demonstration
+│
+└── stageshow/
+    └── kit/
+        └── Third-party UI animation kit
+```
+
+### Documentation
+
+```text
+docs/
+├── DEFENSE-GUIDE.md
+├── TEAM.md
+└── readme-assets/
+    ├── login.png
+    ├── dashboard.png
+    └── uml-diagram.jpg
+```
+
+The third-party animation kit is used as a supporting resource and is not claimed as original team-developed code.
+
+---
+
+## ◇ ┊ System Architecture
+
+DormMing follows a layered architecture that separates the user interface, API endpoints, business logic, domain models, and data management.
+
+```text
+React Frontend
+      │
+      ▼
+Controller Layer
+      │
+      ▼
+Service Layer
+      │
+      ├──────────► Repository Layer
+      │
+      ▼
+Domain Model
+```
+
+| Layer | Responsibility |
+|---|---|
+| Frontend | Handles user interactions and displays application data. |
+| Controller | Processes API requests and returns responses. |
+| Service | Implements application workflows and business logic. |
+| Model | Contains domain objects and object-oriented implementations. |
+| Repository | Manages data storage and retrieval. |
+
+---
+
+## ▦ ┊ UML Class Diagram
+
+The UML class diagram presents the simplified core model of DormMing, including selected classes, attributes, methods, interfaces, and relationships. It illustrates the four OOP principles within dormitory and financial management.
+
+<div align="center">
+  <img src="docs/readme-assets/uml-diagram.jpg" alt="DormMing UML Class Diagram" width="850">
+</div>
+
+[View the full UML class diagram](docs/readme-assets/uml-diagram.jpg)
+
+---
+
+## ▶ ┊ How to Run the Program
+
+### Requirements
+
+- Java 21 or newer
+- Maven
+- Node.js 22 or newer
+- npm
+
+### Backend
+
+Start the backend on port `8080`:
 
 ```bash
 cd backend
 mvn spring-boot:run
 ```
 
-In a second terminal, start the frontend (port 5180):
+### Frontend
+
+In a second terminal, start the frontend on port `5180`:
 
 ```bash
 cd frontend
@@ -34,112 +236,378 @@ npm install
 npm run dev
 ```
 
-Open https://localhost:5180. The dev server uses a self-signed certificate (so phones allow the camera for Scan QR): the browser warns once; choose "Advanced → Proceed" (Chrome) or "Show Details → visit this website" (Safari). The `/api` calls go through the same address.
+Open:
 
-Run the tests with `cd backend && mvn test` (Java) and `cd frontend && npx vitest run` (frontend).
+https://localhost:5180
 
-### Demo accounts
+The development server uses a self-signed certificate to allow camera access for QR scanning. A browser certificate warning may appear on the verified local development server.
 
-Every restart reloads this demo data. Data is kept in memory, so anything you add is gone after a restart. The password for all three accounts is `dormming123`.
+The `/api` requests go through the same address.
 
-| Email | Who |
-|---|---|
-| `benzel@demo.ph` | Created the dorm Mabini Hall 3B. Sydney owes him ₱1,000, and he owes Vince ₱900. |
-| `vince@demo.ph` | Member. Paid ₱2,700 for groceries shared by all three. |
-| `sydney@demo.ph` | Member. Owes Benzel and Vince. |
+### Running Tests
 
-### Show it on phones
-
-Phones on the same Wi-Fi can open `https://<laptop-ip>:5180`. For the full-screen app (no browser bars), open it in Safari, tap Share → **Add to Home Screen**, and start DormMing from the new icon. Find the laptop's IP in System Settings > Wi-Fi > Details, and allow incoming connections if macOS asks. Screens refresh every 5 seconds, so a change on one phone shows up on the others.
-
-## Deploy it
-
-In production, one Spring Boot jar serves the React app and the API from the same address (no CORS, no proxy). Plain-http visits are redirected to https.
-
-**Without Docker** (any host that runs Java 21):
+Backend tests:
 
 ```bash
-./scripts/build-jar.sh                     # builds the React app into the jar
+cd backend
+mvn test
+```
+
+Frontend tests:
+
+```bash
+cd frontend
+npx vitest run
+```
+
+---
+
+## 🐱 ┊ Demo Accounts
+
+Every restart reloads the demo data when the application runs with in-memory storage.
+
+Changes made during the demonstration are not retained after restarting the server.
+
+**Demo password:** `dormming123`
+
+| Email | Account Description |
+|---|---|
+| `benzel@demo.ph` | Created the dorm Mabini Hall 3B. Sydney owes him ₱1,000, and he owes Vince ₱900. |
+| `vince@demo.ph` | Dorm member who paid ₱2,700 for groceries shared by all three members. |
+| `sydney@demo.ph` | Dorm member with outstanding balances owed to Benzel and Vince. |
+
+These accounts are intended for demonstration purposes only.
+
+---
+
+## 📱 ┊ Mobile Accessibility
+
+Phones connected to the same Wi-Fi network can access DormMing through:
+
+```text
+https://<laptop-ip>:5180
+```
+
+For a full-screen application experience on iOS:
+
+1. Open DormMing in Safari.
+2. Tap Share.
+3. Select **Add to Home Screen**.
+4. Launch DormMing using the newly created application icon.
+
+The laptop's IP address can be found in System Settings under Wi-Fi Details.
+
+Screens refresh every five seconds, allowing changes made on one device to appear on other connected devices.
+
+---
+
+## 📱 ┊ Sample Screenshots and Highlights
+
+These screenshots show the supplied DormMing interface in dark and light themes.
+
+| Login Screen | Home Dashboard |
+|:---:|:---:|
+| <img src="docs/readme-assets/login.png" alt="Login screen" width="270"> | <img src="docs/readme-assets/dashboard.png" alt="Empty-state home dashboard" width="270"> |
+| Login and account registration access with Ming the cat. | Mars Dorm dashboard showing ₱0 owed and ₱0 to collect, with no recent expenses yet. |
+
+### 🪙 Illustrative sample output
+
+Suppose a dorm member pays ₱900 for groceries shared equally by three members. Each member's share is ₱300. Each of the other two members owes the payer ₱300. If one of them records a repayment of ₱100, that member's remaining debt to the payer becomes ₱200.
+
+| Item | Amount |
+|---|---:|
+| Shared expense | ₱900 |
+| Share per member | ₱300 |
+| One member's repayment | ₱100 |
+| That member's remaining debt | ₱200 |
+
+This is an illustrative calculation, not a recorded application test result.
+
+---
+
+## ₱ ┊ Financial Rules
+
+DormMing follows these financial and business rules:
+
+- Every shared expense is divided among dorm members.
+- Monetary amounts are displayed in Philippine pesos and stored as whole centavos.
+- When an expense cannot be divided evenly, the extra centavos are assigned to members other than the payer.
+- Debts between two members are offset against each other.
+- A recorded payment cannot exceed the outstanding amount owed.
+- Members cannot leave a dorm while they owe money or are owed money.
+- An expense cannot be deleted once a member included in that expense has left the dorm.
+- Bill reminders are personal and can only be viewed by their owner.
+- Paying a monthly bill moves its due date to the corresponding day of the following month.
+
+### Example
+
+If you owe Vince ₱300 and Vince owes you ₱100, the resulting outstanding balance is ₱200 owed to Vince.
+
+---
+
+## 🚀 ┊ Deployment
+
+In production, a single Spring Boot JAR serves both the React frontend and the backend API from the same address.
+
+Plain HTTP requests are redirected to HTTPS when the appropriate configuration is enabled.
+
+### Without Docker
+
+For hosts that support Java 21:
+
+```bash
+./scripts/build-jar.sh
+
 LOCAL_JWT_SECRET='<at least 32 random characters>' REQUIRE_HTTPS=true \
   java -jar backend/target/backend-0.0.1-SNAPSHOT.jar
 ```
 
-**With Docker** (Render, Railway, Fly.io and similar):
+### With Docker
+
+For platforms such as Render, Railway, and Fly.io:
 
 ```bash
 docker build -t dormming .
-docker run -p 8080:8080 -e LOCAL_JWT_SECRET='<at least 32 random characters>' dormming
+
+docker run -p 8080:8080 \
+  -e LOCAL_JWT_SECRET='<at least 32 random characters>' dormming
 ```
 
-| Setting | What it does | Default |
-| --- | --- | --- |
-| `LOCAL_JWT_SECRET` | Signs logins. **Set your own** (32+ characters): with `REQUIRE_HTTPS=true` the app refuses to start on the development value. | a development value |
-| `REQUIRE_HTTPS` | `true`: redirect http to https and send HSTS. Your host must give the app https (they all do). | `false` locally, `true` in Docker |
-| `PORT` | The port to listen on; hosts usually set it for you. | `8080` |
-| `DORMMING_SEED` | `true` adds the three demo accounts (public password). | `true` locally, `false` in Docker and with `postgres` |
-| `SPRING_PROFILES_ACTIVE` | `postgres` keeps data in a Postgres database (such as Supabase) instead of memory. | not set (memory) |
-| `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD` | The database to use with `postgres`, for example `jdbc:postgresql://<host>:5432/postgres?sslmode=require`. Set them in the host's dashboard, never in a file. The tables are created on first start. | none |
+### Environment Configuration
 
-Without the `postgres` profile, data is kept in memory, so a restart starts fresh. That's fine for the class demo. `render.yaml` turns the profile on for the Render deployment.
+| Setting | Description | Default |
+|---|---|---|
+| `LOCAL_JWT_SECRET` | Signs authentication tokens. Use a unique secret containing at least 32 characters for production. | Development value |
+| `REQUIRE_HTTPS` | Redirects HTTP requests to HTTPS and enables HSTS when set to true. | `false` locally, `true` in Docker |
+| `PORT` | Specifies the application server port. | `8080` |
+| `DORMMING_SEED` | Loads the three demonstration accounts when enabled. | `true` locally, `false` in Docker and with the PostgreSQL profile |
+| `SPRING_PROFILES_ACTIVE` | Set to `postgres` to enable persistent PostgreSQL database storage. | Not set (in-memory storage) |
+| `SPRING_DATASOURCE_URL` | PostgreSQL database connection URL. | None |
+| `SPRING_DATASOURCE_USERNAME` | PostgreSQL database username. | None |
+| `SPRING_DATASOURCE_PASSWORD` | PostgreSQL database password. | None |
 
-## Folder map
+Example PostgreSQL connection URL:
 
+```text
+jdbc:postgresql://<host>:5432/postgres?sslmode=require
 ```
+
+Database credentials and production secrets must be configured through the hosting platform's environment settings and must not be committed to the repository.
+
+Without the `postgres` profile, the application stores data in memory. Restarting the server resets the data, which is suitable for classroom demonstrations.
+
+The `render.yaml` file enables the PostgreSQL profile for Render deployment.
+
+---
+
+## ⚑ ┊ Project Limitations
+
+- DormMing is a simulated financial management application and does not transfer real money.
+- In-memory data is reset after the application restarts.
+- Persistent storage requires an appropriate PostgreSQL configuration.
+- The current frontend supports equal expense splitting, while the backend supports additional splitting strategies.
+
+---
+
+## 🐾 ┊ Meet the Developers
+
+**MING Dynasty — Team 3**
+
+| Member | Assigned Role | Assigned Responsibilities |
+|---|---|---|
+| **Benzel — Member 1** | Frontend Development and System Integration | Spring Boot application initialization, frontend architecture, application routing, reusable UI components, landing page, dashboard, settings, API integration, global styling, and project documentation. |
+| **Vinz — Member 2** | Backend Development and Authentication | Backend configuration, repository interfaces and implementations, user and dorm models, authentication, dorm membership and permissions, dorm management services and controllers, login, registration, and dorm setup screens. |
+| **Sydney — Member 3** | Financial Management and Business Logic | Money handling, expense splitting strategies, transaction models, shared expense management, bill reminders, payment recording, ledger, debt calculations, balance management, financial services and controllers, and corresponding frontend screens. |
+
+### ᓚᘏᗢ Member 1 — Benzel
+
+**Application Foundation, Frontend, and System Integration**
+
+Assigned responsibilities:
+
+- Spring Boot application initialization
+- Frontend application architecture and routing
+- Reusable user interface components
+- Shared API utilities
+- Landing page and dashboard
+- Settings interface
+- Global styling
+- Frontend and backend integration
+- Project documentation
+
+Assigned files and directories:
+
+```text
 backend/src/main/java/com/dormming/
-├── DormmingApplication.java   starts the server
-├── config/       app setup: clock, password hashing, login check on every /api request
-├── model/        the money rules: the classes the OOP concepts live in
-│   └── split/    the three ways to split a cost
-├── repository/   where data is stored (interfaces) + memory/ (the in-memory versions)
-├── service/      one class per job: AuthService, DormService, ExpenseService, PaymentService, BalanceService
-│   └── exception/   errors that become 400/403/404 responses
-├── controller/   the REST API (/api/...), one controller per screen area
-│   └── dto/      the JSON shapes the API reads and sends
-└── seed/         demo accounts loaded on start
+└── DormmingApplication.java
 
 frontend/src/
-├── pages/        one file per screen: Landing, LogIn, SignUp, DormSetup, JoinLink, Home, Expenses, AddExpense, Bills, AddBill, Balances, RecordPayment, Scan, Settings (with its sub-pages), Help, Legal
-├── components/   pieces the pages share (Ming, navigation, the + sheet, splash, lock screen, QR scanner, dorm QR, forms, rows)
-├── lib/          helpers: API calls, login token, passcode, theme, money and dates, QR reading, Ming's mood
-├── landing/      the landing page's animated phone demo (MingPayDemo)
-└── stageshow/kit/ a copied UI-animation kit the demo is built with (third-party, not our code)
+├── main.jsx
+├── App.jsx
+├── index.css
+├── components/
+├── lib/
+├── landing/
+└── pages/
+    ├── Landing.jsx
+    ├── Home.jsx
+    └── Settings.jsx
+
+README.md
+docs/
 ```
 
-A request goes **page → controller → service → model**, and the service saves the result through a **repository**.
+### ᓚᘏᗢ Member 2 — Vinz
 
-## Where the OOP is
+**Backend Infrastructure, Authentication, and Dorm Management**
 
-All money rules are in Java under `backend/src/main/java/com/dormming/model`. React only shows the screens.
+Assigned responsibilities:
 
-| Concept | Where to look |
+- Backend application configuration
+- Authentication and account management
+- Repository interfaces and implementations
+- User and dorm domain models
+- Dorm membership and administrative permissions
+- Authentication and dorm management services
+- Authentication and dorm API endpoints
+- Login, registration, and dorm setup interfaces
+
+Assigned files and directories:
+
+```text
+backend/src/main/java/com/dormming/
+├── config/
+├── repository/
+├── model/
+│   ├── User.java
+│   ├── Dorm.java
+│   ├── DormMember.java
+│   └── DormCreator.java
+├── service/
+│   ├── AuthService.java
+│   └── DormService.java
+├── controller/
+│   └── Authentication, account, and dorm controllers
+└── seed/
+    └── Assigned demonstration data
+
+frontend/src/pages/
+├── LogIn.jsx
+├── SignUp.jsx
+└── DormSetup.jsx
+```
+
+### ᓚᘏᗢ Member 3 — Sydney
+
+**Expense Management, Bills, Payments, and Financial Business Logic**
+
+Assigned responsibilities:
+
+- Monetary value handling and calculations
+- Expense splitting strategies
+- Financial transaction models
+- Shared expense management
+- Personal bill reminders
+- Payment recording
+- Ledger and debt calculations
+- Financial balance management
+- Financial business logic and API endpoints
+- Financial management interfaces
+
+Assigned files and directories:
+
+```text
+backend/src/main/java/com/dormming/
+├── model/
+│   ├── Money.java
+│   ├── Transaction.java
+│   ├── SharedExpense.java
+│   ├── Bill.java
+│   ├── Payment.java
+│   ├── Ledger.java
+│   ├── Debt.java
+│   └── split/
+│       ├── SplitStrategy.java
+│       ├── EqualSplit.java
+│       ├── CustomSplit.java
+│       ├── ItemizedSplit.java
+│       ├── ReceiptItem.java
+│       └── SplitType.java
+├── service/
+│   ├── ExpenseService.java
+│   ├── BillService.java
+│   ├── PaymentService.java
+│   └── BalanceService.java
+└── controller/
+    ├── ExpenseController.java
+    ├── BillController.java
+    ├── PaymentController.java
+    └── BalanceController.java
+
+frontend/src/pages/
+├── Expenses.jsx
+├── AddExpense.jsx
+├── Bills.jsx
+├── AddBill.jsx
+├── Balances.jsx
+└── RecordPayment.jsx
+```
+
+### OOP Concepts and Defense Responsibilities
+
+| Member | Concepts and Implementation |
 |---|---|
-| **Abstraction** | `model/Transaction.java` is abstract. `SharedExpense` and `Payment` extend it, and each one writes its own `describe()`. |
-| **Polymorphism** | `model/split/SplitStrategy.java` is an interface with three versions: `EqualSplit`, `CustomSplit` and `ItemizedSplit` (by receipt item). The app uses the equal split; the API accepts all three. `ExpenseService` picks one and calls `split()` without knowing which. The repositories are interfaces too (`repository/`), with in-memory versions in `repository/memory/`. |
-| **Encapsulation** | `model/Money.java` keeps whole centavos in one private field, so ₱100 ÷ 3 never drifts. `model/Ledger.java` is the only class that works out who owes whom. Constructors reject bad input. |
-| **Inheritance** | `model/DormCreator.java` extends `model/DormMember.java` and overrides `canEdit()`: the creator may delete any record, and a member only their own. |
+| **Benzel** | Application architecture, separation of concerns, reusable components, system initialization, and API integration. |
+| **Vinz** | Inheritance, method overriding, repository interfaces, encapsulation, authentication, and dorm membership permissions. |
+| **Sydney** | Encapsulation, abstraction, inheritance, polymorphism, expense splitting strategies, monetary precision, and debt calculations. |
 
-## Money rules
+The assignments above describe each member's agreed scope of responsibility. Individual authorship is based on the work actually performed, reviewed, and contributed by each member.
 
-- Every expense is split among dorm members.
-- Amounts are in Philippine pesos and stored as centavos.
-- When a split is uneven, the extra centavos go to people other than the payer.
-- Debts cancel out between two people. If you owe Vince ₱300 and he owes you ₱100, you owe him ₱200.
-- A payment can't be more than you owe.
-- You can't leave a dorm while you owe or are owed money.
-- An expense can't be deleted once someone in it has left the dorm.
-- Bill reminders are personal: only their owner sees them. Paying a monthly bill moves it to the same day next month.
+See [Defense Guide](docs/DEFENSE-GUIDE.md) for supplementary project defense materials.
 
-## Who owns what
+---
 
-| Member | Owns | OOP concept to explain |
-|---|---|---|
-| Member 1 | Add expenses and Bill reminders: `model/split/`, `model/Money.java`, `model/SharedExpense.java`, `model/Bill.java`, `service/ExpenseService.java`, `service/BillService.java`, `controller/ExpenseController.java`, `controller/BillController.java`, `pages/AddExpense.jsx`, `pages/Bills.jsx`, `pages/AddBill.jsx` | Polymorphism, centavos, records |
-| Member 2 | Record payments and View balances: `model/Transaction.java`, `model/Payment.java`, `model/Ledger.java`, `model/Debt.java`, `service/PaymentService.java`, `service/BalanceService.java`, `controller/PaymentController.java`, `controller/BalanceController.java`, `pages/RecordPayment.jsx`, `pages/Balances.jsx` | Abstraction, encapsulation |
-| Member 3 | Users, dorms and login: `model/User.java`, `model/Dorm.java`, `model/DormMember.java`, `model/DormCreator.java`, `repository/`, `config/`, `service/AuthService.java`, `service/DormService.java`, their controllers, `pages/Landing.jsx`, `pages/LogIn.jsx`, `pages/SignUp.jsx`, `pages/DormSetup.jsx`, `pages/Home.jsx`, `pages/Settings.jsx` | Inheritance, interfaces |
+## ♡ ┊ Development and Collaboration
 
-See [docs/DEFENSE-GUIDE.md](docs/DEFENSE-GUIDE.md) for each member's study guide.
+DormMing is a collaborative academic project developed using Git and GitHub for version control, component integration, documentation, and project maintenance.
 
-## Working on GitHub as a team
+Each member is responsible for reviewing, integrating, testing, and maintaining their assigned project components.
 
-The team guide is [docs/TEAM.md](docs/TEAM.md): who owns what, the daily commands, reviews and releases.
-The tools are in [scripts/team/](scripts/team/).
+The `fresh-start` branch records the integration of assigned project components, while the original project history is preserved.
+
+AI-assisted development was used during the project and is acknowledged as part of the development process. Integration commits do not necessarily represent independent authorship of every line of the existing implementation.
+
+For additional collaboration information, refer to:
+
+- [Team Guide](docs/TEAM.md)
+- [Defense Guide](docs/DEFENSE-GUIDE.md)
+- [Team Scripts](scripts/team/)
+
+---
+
+## ♡ ┊ Acknowledgment
+
+We sincerely thank our professor for the guidance and opportunity to apply Object-Oriented Programming through this project. We also thank Batangas State University and our teammates for their support and collaboration throughout development.
+
+We acknowledge the open-source technologies, frameworks, third-party resources (including the UI animation kit), and AI-assisted development tools used in creating DormMing.
+
+---
+
+## 💌 ┊ Thank You Message
+
+<div align="center">
+
+### Thank you!
+
+### ᓚᘏᗢ
+
+**Better dorm living, one paw at a time.**
+
+₊˚⊹ 🐾 ── ✦ ── 🪙 ⊹˚₊
+
+**Developed by MING Dynasty | Team 3**  
+IT-2107 — OOP 101  
+Batangas State University — Alangilan Campus  
+**Academic Year 2026–2027**
+
+</div>
