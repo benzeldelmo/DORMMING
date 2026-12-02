@@ -341,7 +341,7 @@ DormMing follows these financial and business rules:
 
 ### Example
 
-If you owe Vince ₱300 and Vince owes you ₱100, the resulting outstanding balance is ₱200 owed to Vince.
+If you owe Vinz ₱300 and Vinz owes you ₱100, the resulting outstanding balance is ₱200 owed to Vinz.
 
 ---
 
