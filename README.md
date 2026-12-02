@@ -272,9 +272,9 @@ Changes made during the demonstration are not retained after restarting the serv
 
 | Email | Account Description |
 |---|---|
-| `benzel@demo.ph` | Created the dorm Mabini Hall 3B. Sydney owes him ₱1,000, and he owes Vince ₱900. |
-| `vince@demo.ph` | Dorm member who paid ₱2,700 for groceries shared by all three members. |
-| `sydney@demo.ph` | Dorm member with outstanding balances owed to Benzel and Vince. |
+| `benzel@demo.ph` | Created the dorm Mabini Hall 3B. Sydney owes him ₱1,000, and he owes Vinz ₱900. |
+| `vinz@demo.ph` | Dorm member who paid ₱2,700 for groceries shared by all three members. |
+| `sydney@demo.ph` | Dorm member with outstanding balances owed to Benzel and Vinz. |
 
 These accounts are intended for demonstration purposes only.
 
