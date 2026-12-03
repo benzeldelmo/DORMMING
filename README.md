@@ -70,11 +70,119 @@ DormMing demonstrates the four pillars of Object-Oriented Programming through it
 | **Encapsulation** | The `Money` class stores monetary values as whole centavos in a private `long` field and provides controlled monetary operations. The `Ledger` class centralizes debt and balance calculations. Constructors validate input to maintain valid object states. |
 | **Abstraction** | The abstract `Transaction` class defines common properties and behaviors for financial transactions. The `SplitStrategy` interface establishes a common contract for expense splitting strategies. |
 | **Inheritance** | The `DormCreator` class extends `DormMember` and overrides permission-related methods. The `SharedExpense` and `Payment` classes extend the abstract `Transaction` class to inherit common transaction properties and behavior. |
-| **Polymorphism** | The `EqualSplit`, `CustomSplit`, and `ItemizedSplit` classes implement the `SplitStrategy` interface and provide different implementations of the `split()` method. `ExpenseService` uses the common interface to perform expense splitting calculations. |
+| **Polymorphism** | The `EqualSplit`, `CustomSplit`, and `ItemizedSplit` classes implement the `SplitStrategy` interface and provide different implementations of the `split()` method. `ExpenseService` selects the implementation, and `SharedExpense.create()` invokes the common `split()` method. |
 
-The repository interfaces also demonstrate abstraction by separating data storage operations from their implementation.
+### 1. Encapsulation — protecting and validating data
 
-The current frontend uses equal expense splitting, while the backend API supports all three splitting strategies.
+[`Money.java`](backend/src/main/java/com/dormming/model/Money.java) keeps its monetary value private and immutable:
+
+```java
+private final long centavos;
+
+public long centavos() {
+    return centavos;
+}
+
+public Money plus(Money other) {
+    return new Money(Math.addExact(centavos, other.centavos));
+}
+```
+
+[`Dorm.java`](backend/src/main/java/com/dormming/model/Dorm.java) controls changes to its private name:
+
+```java
+private String name;
+
+public void rename(String newName) {
+    this.name = checkedName(newName);
+}
+```
+
+`checkedName()` rejects blank names and names longer than 40 characters. `members()` also returns an unmodifiable copy of the membership list. `Ledger` protects its internal debt map and exposes calculated balances through methods.
+
+### 2. Abstraction — defining a common contract
+
+[`Transaction.java`](backend/src/main/java/com/dormming/model/Transaction.java) defines an abstract financial transaction:
+
+```java
+public abstract class Transaction {
+    // Selected excerpt; other fields and methods omitted.
+    public abstract String describe(Function<UserId, String> nameOf);
+}
+```
+
+[`Payment.java`](backend/src/main/java/com/dormming/model/Payment.java) supplies the concrete behavior:
+
+```java
+@Override
+public String describe(Function<UserId, String> nameOf) {
+    return nameOf.apply(from) + " paid " + nameOf.apply(to) + " " + amount().format();
+}
+```
+
+`SharedExpense` implements the same contract with its own expense description. `SplitStrategy` and repository interfaces also abstract calculation and storage details.
+
+### 3. Inheritance — reusing and specializing behavior
+
+[`DormMember.java`](backend/src/main/java/com/dormming/model/DormMember.java) defines ordinary member permissions:
+
+```java
+public boolean canRename() {
+    return false;
+}
+```
+
+[`DormCreator.java`](backend/src/main/java/com/dormming/model/DormCreator.java) specializes that behavior:
+
+```java
+public class DormCreator extends DormMember {
+    public DormCreator(UserId userId, Instant joinedAt) {
+        super(userId, joinedAt);
+    }
+
+    @Override
+    public boolean canRename() {
+        return true;
+    }
+    // Other overrides omitted.
+}
+```
+
+`SharedExpense` and `Payment` also extend `Transaction`, reusing common transaction information and methods.
+
+### 4. Polymorphism — one contract, different implementations
+
+[`SplitStrategy.java`](backend/src/main/java/com/dormming/model/split/SplitStrategy.java) declares the shared method:
+
+```java
+Map<UserId, Money> split(Money total, List<UserId> people, UserId payer);
+```
+
+| Implementation | Behavior |
+|---|---|
+| [`EqualSplit`](backend/src/main/java/com/dormming/model/split/EqualSplit.java) | Divides the amount equally and allocates leftover centavos. |
+| [`CustomSplit`](backend/src/main/java/com/dormming/model/split/CustomSplit.java) | Validates individually specified amounts against the total. |
+| [`ItemizedSplit`](backend/src/main/java/com/dormming/model/split/ItemizedSplit.java) | Calculates receipt-item shares and distributes extras proportionally. |
+
+[`ExpenseService.java`](backend/src/main/java/com/dormming/service/ExpenseService.java) selects the implementation:
+
+```java
+SplitStrategy strategy = switch (in.type()) {
+    case EQUAL -> new EqualSplit();
+    case CUSTOM -> new CustomSplit(in.amounts());
+    case ITEMIZED -> new ItemizedSplit(in.items(), in.extras());
+};
+```
+
+[`SharedExpense.java`](backend/src/main/java/com/dormming/model/SharedExpense.java) invokes it:
+
+```java
+Map<UserId, Money> shares = strategy.split(amount, participants, payer);
+```
+
+Java dispatches the call to the selected implementation at runtime. The current frontend submits `EQUAL`, while the backend supports all three strategies.
+
+> Code snippets are selected excerpts from the reviewed Java source, not standalone programs.
 
 ---
 
