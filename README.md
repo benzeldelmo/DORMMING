@@ -309,10 +309,10 @@ Domain Model
 The UML class diagram presents the simplified core model of DormMing, including selected classes, attributes, methods, interfaces, and relationships. It illustrates the four OOP principles within dormitory and financial management.
 
 <div align="center">
-  <img src="docs/readme-assets/uml-diagram.jpg" alt="DormMing UML Class Diagram" width="850">
+  <img src="docs/readme-assets/uml-diagram.png" alt="DormMing UML Class Diagram" width="850">
 </div>
 
-[View the full UML class diagram](docs/readme-assets/uml-diagram.jpg)
+[View the full UML class diagram](docs/readme-assets/uml-diagram.png)
 
 ---
 
