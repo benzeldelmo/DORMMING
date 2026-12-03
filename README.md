@@ -8,6 +8,7 @@
 
 **MING Dynasty | Team 3 | IT-2107**  
 **OOP 101 — Object-Oriented Programming**  
+Instructor: **Ms. Fatima Marie P. Agdon**  
 Batangas State University — The National Engineering University  
 Alangilan Campus
 
@@ -433,6 +434,21 @@ This is an illustrative calculation, not a recorded application test result.
 
 ---
 
+## 📣 ┊ Instagram and Facebook Carousel
+
+A seven-slide showcase post (1080 × 1350) made from real DormMing screens, set in SF Pro Rounded to match the app on iPhone.
+
+| | | |
+|:---:|:---:|:---:|
+| <img src="docs/readme-assets/carousel/01-cover.jpg" alt="Cover: Split dorm costs. Skip the awkward talk." width="250"> | <img src="docs/readme-assets/carousel/02-at-a-glance.jpg" alt="Who owes what, in one look" width="250"> | <img src="docs/readme-assets/carousel/03-add-expense.jpg" alt="Split ₱1,200 three ways" width="250"> |
+| Cover | At a glance | Add an expense |
+| <img src="docs/readme-assets/carousel/04-bills.jpg" alt="Never miss a due date" width="250"> | <img src="docs/readme-assets/carousel/05-balances.jpg" alt="Debts cancel out" width="250"> | <img src="docs/readme-assets/carousel/06-settle-up.jpg" alt="Pay back in one tap" width="250"> |
+| Bills | Balances | Settle up |
+| <img src="docs/readme-assets/carousel/07-under-the-hood.jpg" alt="Built mobile-first, from scratch" width="250"> | | |
+| Under the hood | | |
+
+---
+
 ## ₱ ┊ Financial Rules
 
 DormMing follows these financial and business rules:
@@ -695,7 +711,7 @@ For additional collaboration information, refer to:
 
 ## ♡ ┊ Acknowledgment
 
-We sincerely thank our professor for the guidance and opportunity to apply Object-Oriented Programming through this project. We also thank Batangas State University and our teammates for their support and collaboration throughout development.
+We sincerely thank our instructor, **Ms. Fatima Marie P. Agdon**, for the guidance and opportunity to apply Object-Oriented Programming through this project. We also thank Batangas State University and our teammates for their support and collaboration throughout development.
 
 We acknowledge the open-source technologies, frameworks, third-party resources (including the UI animation kit), and AI-assisted development tools used in creating DormMing.
 

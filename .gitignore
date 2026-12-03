@@ -1,9 +1,8 @@
 # Local AI/dev tool folders: never commit
-.claude/
-CLAUDE.md
 .superpowers/
 .taste-skill/
 .DS_Store
 node_modules/
 frontend/dist/
 backend/target/
+marketing/fonts/
