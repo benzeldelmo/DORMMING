@@ -1,6 +1,7 @@
 package com.dormming.config;
 
 import com.dormming.service.AuthService;
+import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -64,11 +65,16 @@ public class SecurityConfig {
         };
     }
 
-    /** The React dev server, on this laptop or opened from a phone on the same Wi-Fi. */
+    /**
+     * The React dev server, on this laptop or opened from a phone on the same Wi-Fi, plus any origins in
+     * CORS_ORIGINS (comma-separated), such as the Vercel address when the app is served from there.
+     */
     @Bean
-    CorsConfigurationSource corsConfigurationSource() {
+    CorsConfigurationSource corsConfigurationSource(@Value("${dormming.cors-origins}") List<String> extraOrigins) {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOriginPatterns(List.of("http://localhost:5180", "http://*:5180", "https://localhost:5180", "https://*:5180"));
+        List<String> origins = new ArrayList<>(List.of("http://localhost:5180", "http://*:5180", "https://localhost:5180", "https://*:5180"));
+        extraOrigins.stream().map(String::strip).filter(o -> !o.isEmpty()).forEach(origins::add);
+        config.setAllowedOriginPatterns(origins);
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

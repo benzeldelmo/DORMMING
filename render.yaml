@@ -1,0 +1,17 @@
+# Render blueprint: the DormMing API (Spring Boot) as a free Docker web service.
+# The React app runs on Vercel and calls this service; set CORS_ORIGINS to its address.
+services:
+  - type: web
+    name: dormming-api
+    runtime: docker
+    plan: free
+    envVars:
+      - key: LOCAL_JWT_SECRET
+        generateValue: true
+      - key: REQUIRE_HTTPS
+        value: "true"
+      # In-memory data: the demo accounts (public password) are reloaded on every restart
+      - key: DORMMING_SEED
+        value: "true"
+      - key: CORS_ORIGINS
+        sync: false
