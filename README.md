@@ -1,14 +1,12 @@
 <div align="center">
 
-# ✦ ᓚᘏᗢ DormMing ✦
-
-### Your Digital Dormmate Companion
+<img src="docs/readme-assets/lockup.png" alt="DormMing" width="320">
 
 ₊˚ 🐾 Track · Split · Settle 🪙 ˚₊
 
 **MING Dynasty | Team 3 | IT-2107**  
 **OOP 101 — Object-Oriented Programming**  
-Instructor: **Ms. Fatima Marie P. Agdon**  
+Instructor: **Ms. Fatima Marie P. Agdon, MCMS**  
 Batangas State University — The National Engineering University  
 Alangilan Campus
 
@@ -16,7 +14,8 @@ Alangilan Campus
 
 ---
 
-## 🏠 ┊ About DormMing
+<details open>
+<summary><h2>🏠 ┊ About DormMing</h2></summary>
 
 DormMing is a web-based dormitory financial management application designed to help students and dormmates manage shared expenses, personal bills, payments, and outstanding balances, with Ming the cat as their digital dormmate companion.
 
@@ -24,9 +23,17 @@ The application integrates a Java Spring Boot backend with a React frontend whil
 
 > **Simulated banking only. No real money moves.**
 
+| | | |
+|:---:|:---:|:---:|
+| <img src="docs/readme-assets/carousel/01-cover.jpg" alt="Split dorm costs. Skip the awkward talk." width="250"> | <img src="docs/readme-assets/carousel/02-at-a-glance.jpg" alt="Who owes what, in one look" width="250"> | <img src="docs/readme-assets/carousel/03-add-expense.jpg" alt="Split ₱1,200 three ways" width="250"> |
+| <img src="docs/readme-assets/carousel/04-bills.jpg" alt="Never miss a due date" width="250"> | <img src="docs/readme-assets/carousel/05-balances.jpg" alt="Debts cancel out" width="250"> | <img src="docs/readme-assets/carousel/06-settle-up.jpg" alt="Pay back in one tap" width="250"> |
+
+</details>
+
 ---
 
-## 🪙 ┊ System Features
+<details open>
+<summary><h2>🪙 ┊ System Features</h2></summary>
 
 DormMing provides four main financial functionalities:
 
@@ -40,27 +47,27 @@ DormMing provides four main financial functionalities:
 
 Users can register, log in, and create or join a dorm using a six-character invitation code.
 
----
-
-## ⚙️ ┊ Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Java 21 | Backend programming and object-oriented business logic |
-| Spring Boot | Backend application framework |
-| React | Frontend development |
-| JavaScript | Interactive frontend functionality |
-| CSS | User interface design and styling |
-| Maven | Backend dependency and build management |
-| Node.js and npm | Frontend dependency management |
-| Vite | Frontend development and build environment |
-| PostgreSQL | Optional persistent database storage |
-| Docker | Application containerization and deployment |
-| Git and GitHub | Version control and team collaboration |
+</details>
 
 ---
 
-## ✦ ┊ OOP Principles Applied
+<details open>
+<summary><h2>⚙️ ┊ Technologies Used</h2></summary>
+
+| Backend | Frontend | Deployment |
+|---|---|---|
+| <img src="https://cdn.simpleicons.org/openjdk" width="18" height="18"> Java 21 | <img src="https://cdn.simpleicons.org/react" width="18" height="18"> React | <img src="https://cdn.simpleicons.org/docker" width="18" height="18"> Docker |
+| <img src="https://cdn.simpleicons.org/spring" width="18" height="18"> Spring Boot | <img src="https://cdn.simpleicons.org/javascript" width="18" height="18"> JavaScript | <img src="https://cdn.simpleicons.org/render" width="18" height="18"> Render |
+| <img src="https://cdn.simpleicons.org/apachemaven" width="18" height="18"> Maven | <img src="https://cdn.simpleicons.org/vite" width="18" height="18"> Vite | <img src="https://cdn.simpleicons.org/vercel" width="18" height="18"> Vercel |
+| <img src="https://cdn.simpleicons.org/postgresql" width="18" height="18"> PostgreSQL | <img src="https://cdn.simpleicons.org/tailwindcss" width="18" height="18"> Tailwind CSS | <img src="https://cdn.simpleicons.org/git" width="18" height="18"> Git |
+|  | <img src="https://cdn.simpleicons.org/nodedotjs" width="18" height="18"> Node.js | <img src="https://cdn.simpleicons.org/github" width="18" height="18"> GitHub |
+
+</details>
+
+---
+
+<details>
+<summary><h2>✦ ┊ OOP Principles Applied</h2></summary>
 
 DormMing demonstrates the four pillars of Object-Oriented Programming through its Java backend, particularly within:
 
@@ -185,9 +192,12 @@ Java dispatches the call to the selected implementation at runtime. The current 
 
 > Code snippets are selected excerpts from the reviewed Java source, not standalone programs.
 
+</details>
+
 ---
 
-## ▦ ┊ Project Structure
+<details>
+<summary><h2>▦ ┊ Project Structure</h2></summary>
 
 ### Backend
 
@@ -264,19 +274,21 @@ frontend/src/
 
 ```text
 docs/
-├── DEFENSE-GUIDE.md
 ├── TEAM.md
 └── readme-assets/
-    ├── login.png
-    ├── dashboard.png
-    └── uml-diagram.jpg
+    ├── carousel/
+    ├── screens/
+    └── uml-diagram.png
 ```
 
 The third-party animation kit is used as a supporting resource and is not claimed as original team-developed code.
 
+</details>
+
 ---
 
-## ◇ ┊ System Architecture
+<details>
+<summary><h2>◇ ┊ System Architecture</h2></summary>
 
 DormMing follows a layered architecture that separates the user interface, API endpoints, business logic, domain models, and data management.
 
@@ -303,9 +315,12 @@ Domain Model
 | Model | Contains domain objects and object-oriented implementations. |
 | Repository | Manages data storage and retrieval. |
 
+</details>
+
 ---
 
-## ▦ ┊ UML Class Diagram
+<details>
+<summary><h2>▦ ┊ UML Class Diagram</h2></summary>
 
 The UML class diagram presents the simplified core model of DormMing, including selected classes, attributes, methods, interfaces, and relationships. It illustrates the four OOP principles within dormitory and financial management.
 
@@ -315,9 +330,12 @@ The UML class diagram presents the simplified core model of DormMing, including 
 
 [View the full UML class diagram](docs/readme-assets/uml-diagram.png)
 
+</details>
+
 ---
 
-## ▶ ┊ How to Run the Program
+<details>
+<summary><h2>▶ ┊ How to Run the Program</h2></summary>
 
 ### Requirements
 
@@ -369,9 +387,12 @@ cd frontend
 npx vitest run
 ```
 
+</details>
+
 ---
 
-## 🐱 ┊ Demo Accounts
+<details>
+<summary><h2>🐱 ┊ Demo Accounts</h2></summary>
 
 Every restart reloads the demo data when the application runs with in-memory storage.
 
@@ -387,9 +408,12 @@ Changes made during the demonstration are not retained after restarting the serv
 
 These accounts are intended for demonstration purposes only.
 
+</details>
+
 ---
 
-## 📱 ┊ Mobile Accessibility
+<details>
+<summary><h2>📱 ┊ Mobile Accessibility</h2></summary>
 
 Phones connected to the same Wi-Fi network can access DormMing through:
 
@@ -408,16 +432,25 @@ The laptop's IP address can be found in System Settings under Wi-Fi Details.
 
 Screens refresh every five seconds, allowing changes made on one device to appear on other connected devices.
 
+</details>
+
 ---
 
-## 📱 ┊ Sample Screenshots and Highlights
+<details open>
+<summary><h2>📱 ┊ Sample Screenshots and Highlights</h2></summary>
 
-These screenshots show the supplied DormMing interface in dark and light themes.
+Real DormMing screens on an iPhone.
 
-| Login Screen | Home Dashboard |
-|:---:|:---:|
-| <img src="docs/readme-assets/login.png" alt="Login screen" width="270"> | <img src="docs/readme-assets/dashboard.png" alt="Empty-state home dashboard" width="270"> |
-| Login and account registration access with Ming the cat. | Mars Dorm dashboard showing ₱0 owed and ₱0 to collect, with no recent expenses yet. |
+| Splash | Find Your Dorm | Dorm Ready |
+|:---:|:---:|:---:|
+| <img src="docs/readme-assets/screens/01-splash.jpg" alt="Splash" width="250"> | <img src="docs/readme-assets/screens/02-find-dorm.jpg" alt="Find Your Dorm" width="250"> | <img src="docs/readme-assets/screens/03-dorm-ready.jpg" alt="Dorm Ready" width="250"> |
+| The wordmark on the green cutting mat. | Join with a QR scan or a 6-character code. | Share the QR or invite code with dormmates. |
+| Home Dashboard | Quick Actions | Add Expense |
+| <img src="docs/readme-assets/screens/04-home.jpg" alt="Home Dashboard" width="250"> | <img src="docs/readme-assets/screens/05-quick-actions.jpg" alt="Quick Actions" width="250"> | <img src="docs/readme-assets/screens/06-add-expense.jpg" alt="Add Expense" width="250"> |
+| Ming says what needs attention; owed and owing at a glance. | Add an expense, pay back, set a reminder or scan QR. | Built-in number pad; the split updates as you type. |
+| Expenses | Bills | Settings |
+| <img src="docs/readme-assets/screens/07-expenses.jpg" alt="Expenses" width="250"> | <img src="docs/readme-assets/screens/08-bills.jpg" alt="Bills" width="250"> | <img src="docs/readme-assets/screens/09-settings.jpg" alt="Settings" width="250"> |
+| Spending this month by category, with search. | Due-soon bills turn orange; monthly ones come back. | Rename the dorm, see members, share the invite code. |
 
 ### 🪙 Illustrative sample output
 
@@ -432,24 +465,12 @@ Suppose a dorm member pays ₱900 for groceries shared equally by three members.
 
 This is an illustrative calculation, not a recorded application test result.
 
----
-
-## 📣 ┊ Instagram and Facebook Carousel
-
-A seven-slide showcase post (1080 × 1350) made from real DormMing screens, set in SF Pro Rounded to match the app on iPhone.
-
-| | | |
-|:---:|:---:|:---:|
-| <img src="docs/readme-assets/carousel/01-cover.jpg" alt="Cover: Split dorm costs. Skip the awkward talk." width="250"> | <img src="docs/readme-assets/carousel/02-at-a-glance.jpg" alt="Who owes what, in one look" width="250"> | <img src="docs/readme-assets/carousel/03-add-expense.jpg" alt="Split ₱1,200 three ways" width="250"> |
-| Cover | At a glance | Add an expense |
-| <img src="docs/readme-assets/carousel/04-bills.jpg" alt="Never miss a due date" width="250"> | <img src="docs/readme-assets/carousel/05-balances.jpg" alt="Debts cancel out" width="250"> | <img src="docs/readme-assets/carousel/06-settle-up.jpg" alt="Pay back in one tap" width="250"> |
-| Bills | Balances | Settle up |
-| <img src="docs/readme-assets/carousel/07-under-the-hood.jpg" alt="Built mobile-first, from scratch" width="250"> | | |
-| Under the hood | | |
+</details>
 
 ---
 
-## ₱ ┊ Financial Rules
+<details>
+<summary><h2>₱ ┊ Financial Rules</h2></summary>
 
 DormMing follows these financial and business rules:
 
@@ -467,9 +488,12 @@ DormMing follows these financial and business rules:
 
 If you owe Vinz ₱300 and Vinz owes you ₱100, the resulting outstanding balance is ₱200 owed to Vinz.
 
+</details>
+
 ---
 
-## 🚀 ┊ Deployment
+<details>
+<summary><h2>🚀 ┊ Deployment</h2></summary>
 
 In production, a single Spring Boot JAR serves both the React frontend and the backend API from the same address.
 
@@ -522,42 +546,36 @@ Without the `postgres` profile, the application stores data in memory. Restartin
 
 The `render.yaml` file enables the PostgreSQL profile for Render deployment.
 
+</details>
+
 ---
 
-## ⚑ ┊ Project Limitations
+<details>
+<summary><h2>⚑ ┊ Project Limitations</h2></summary>
 
 - DormMing is a simulated financial management application and does not transfer real money.
 - In-memory data is reset after the application restarts.
 - Persistent storage requires an appropriate PostgreSQL configuration.
 - The current frontend supports equal expense splitting, while the backend supports additional splitting strategies.
 
+</details>
+
 ---
 
-## 🐾 ┊ Meet the Developers
+<details open>
+<summary><h2>🐾 ┊ Meet the Developers</h2></summary>
 
 **MING Dynasty — Team 3**
 
-| Member | Assigned Role | Assigned Responsibilities |
-|---|---|---|
-| **Benzel — Member 1** | Frontend Development and System Integration | Spring Boot application initialization, frontend architecture, application routing, reusable UI components, landing page, dashboard, settings, API integration, global styling, and project documentation. |
-| **Vinz — Member 2** | Backend Development and Authentication | Backend configuration, repository interfaces and implementations, user and dorm models, authentication, dorm membership and permissions, dorm management services and controllers, login, registration, and dorm setup screens. |
-| **Sydney — Member 3** | Financial Management and Business Logic | Money handling, expense splitting strategies, transaction models, shared expense management, bill reminders, payment recording, ledger, debt calculations, balance management, financial services and controllers, and corresponding frontend screens. |
+| Member | Assigned Role |
+|---|---|
+| **Benzel Delmo** | Full Stack Development, Frontend Development and System Integration |
+| **Vinz Alwyn B. Del Campo** | Backend Development and Authentication |
+| **Sydney Loraine Mianel P. Guevarra** | Financial Management and Business Logic |
 
-### ᓚᘏᗢ Member 1 — Benzel
+### ᓚᘏᗢ Benzel Delmo
 
-**Application Foundation, Frontend, and System Integration**
-
-Assigned responsibilities:
-
-- Spring Boot application initialization
-- Frontend application architecture and routing
-- Reusable user interface components
-- Shared API utilities
-- Landing page and dashboard
-- Settings interface
-- Global styling
-- Frontend and backend integration
-- Project documentation
+**Full Stack Development, Frontend, and System Integration**
 
 Assigned files and directories:
 
@@ -581,20 +599,9 @@ README.md
 docs/
 ```
 
-### ᓚᘏᗢ Member 2 — Vinz
+### ᓚᘏᗢ Vinz Alwyn B. Del Campo
 
 **Backend Infrastructure, Authentication, and Dorm Management**
-
-Assigned responsibilities:
-
-- Backend application configuration
-- Authentication and account management
-- Repository interfaces and implementations
-- User and dorm domain models
-- Dorm membership and administrative permissions
-- Authentication and dorm management services
-- Authentication and dorm API endpoints
-- Login, registration, and dorm setup interfaces
 
 Assigned files and directories:
 
@@ -621,22 +628,9 @@ frontend/src/pages/
 └── DormSetup.jsx
 ```
 
-### ᓚᘏᗢ Member 3 — Sydney
+### ᓚᘏᗢ Sydney Loraine Mianel P. Guevarra
 
 **Expense Management, Bills, Payments, and Financial Business Logic**
-
-Assigned responsibilities:
-
-- Monetary value handling and calculations
-- Expense splitting strategies
-- Financial transaction models
-- Shared expense management
-- Personal bill reminders
-- Payment recording
-- Ledger and debt calculations
-- Financial balance management
-- Financial business logic and API endpoints
-- Financial management interfaces
 
 Assigned files and directories:
 
@@ -677,43 +671,18 @@ frontend/src/pages/
 └── RecordPayment.jsx
 ```
 
-### OOP Concepts and Defense Responsibilities
-
-| Member | Concepts and Implementation |
-|---|---|
-| **Benzel** | Application architecture, separation of concerns, reusable components, system initialization, and API integration. |
-| **Vinz** | Inheritance, method overriding, repository interfaces, encapsulation, authentication, and dorm membership permissions. |
-| **Sydney** | Encapsulation, abstraction, inheritance, polymorphism, expense splitting strategies, monetary precision, and debt calculations. |
-
-The assignments above describe each member's agreed scope of responsibility. Individual authorship is based on the work actually performed, reviewed, and contributed by each member.
-
-See [Defense Guide](docs/DEFENSE-GUIDE.md) for supplementary project defense materials.
+</details>
 
 ---
 
-## ♡ ┊ Development and Collaboration
+<details>
+<summary><h2>♡ ┊ Acknowledgment</h2></summary>
 
-DormMing is a collaborative academic project developed using Git and GitHub for version control, component integration, documentation, and project maintenance.
-
-Each member is responsible for reviewing, integrating, testing, and maintaining their assigned project components.
-
-The `fresh-start` branch records the integration of assigned project components, while the original project history is preserved.
-
-AI-assisted development was used during the project and is acknowledged as part of the development process. Integration commits do not necessarily represent independent authorship of every line of the existing implementation.
-
-For additional collaboration information, refer to:
-
-- [Team Guide](docs/TEAM.md)
-- [Defense Guide](docs/DEFENSE-GUIDE.md)
-- [Team Scripts](scripts/team/)
-
----
-
-## ♡ ┊ Acknowledgment
-
-We sincerely thank our instructor, **Ms. Fatima Marie P. Agdon**, for the guidance and opportunity to apply Object-Oriented Programming through this project. We also thank Batangas State University and our teammates for their support and collaboration throughout development.
+We sincerely thank our instructor, **Ms. Fatima Marie P. Agdon, MCMS**, for the guidance and opportunity to apply Object-Oriented Programming through this project. We also thank Batangas State University and our teammates for their support and collaboration throughout development.
 
 We acknowledge the open-source technologies, frameworks, third-party resources (including the UI animation kit), and AI-assisted development tools used in creating DormMing.
+
+</details>
 
 ---
 
